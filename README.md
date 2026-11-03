@@ -10,6 +10,10 @@ Client-side Fabric mod for Minecraft 26.2 that adds movable, resizable HUD boxes
 - **Armor**: your helmet, chestplate, leggings and boots in a row of hotbar-style slots with durability bars.
   Empty slots show a faint outline, and a blinking red "!" appears above a piece with 10% durability or less.
   Styled after uku's Armor HUD. Only shows when you're wearing armour.
+- **FPS**: frames per second.
+- **CPS**: clicks per second for attack and use, e.g. `8 | 2 CPS`. Only clicks made in game count.
+- **Keystrokes**: your movement keys, mouse buttons (with CPS) and jump, lighting up while held. Keys show what
+  they're bound to, so other layouts like ZQSD work. Pressed keys fill with the widget's text colour.
 
 **Hotbar key labels**: writes the key bound to each hotbar slot in the slot's top-left corner. It follows the
 vanilla hotbar, so it can't be moved. In the editor, **Key Labels** turns it on or off, and **Labels: In Front /
@@ -17,8 +21,11 @@ Behind** picks whether the labels are drawn over the items or underneath them.
 
 ## Editing the layout
 
-Press **Right Shift** (rebindable under Controls → Key Binds → Miscellaneous), or use the config button in
-[Mod Menu](https://modrinth.com/mod/modmenu).
+Press **Right Shift** (rebindable under Controls → Key Binds → Miscellaneous) to open the drag-and-drop editor.
+
+With [Mod Menu](https://modrinth.com/mod/modmenu), the config button opens a settings page laid out like vanilla's
+options: a section for each widget (shown, size, text colour, shadow, background, reset), a section for hotbar
+key labels, and an **Edit Layout...** button that opens the drag-and-drop editor.
 
 - **Drag** a box to move it. It snaps to the screen edges and centre, and lines up with the edges and centres of
   other boxes; a blue guide line shows what it snapped to. Hold **Shift** to drag without snapping.

@@ -71,6 +71,19 @@ public abstract class HudWidget {
 		return PADDING;
 	}
 
+	/** Whether the text colour and shadow settings do anything for this widget. False hides them in settings. */
+	public boolean usesTextStyle() {
+		return true;
+	}
+
+	/**
+	 * True if {@link #drawContent} draws its own backgrounds (using the style's background colour), so the
+	 * single box behind the whole widget is skipped.
+	 */
+	protected boolean drawsOwnBackground() {
+		return false;
+	}
+
 	/** Background opacity (0 to 100) a new player starts with. They can change it in the editor. */
 	public int defaultBackgroundOpacity() {
 		return HudLayout.DEFAULT_BACKGROUND_OPACITY;
@@ -93,7 +106,7 @@ public abstract class HudWidget {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(scale, scale);
-		if (style.hasBackground()) {
+		if (style.hasBackground() && !drawsOwnBackground()) {
 			graphics.fill(0, 0, contentWidth(font, editing) + padding() * 2, contentHeight(font, editing) + padding() * 2, style.backgroundColor());
 		}
 		graphics.pose().translate(padding(), padding());

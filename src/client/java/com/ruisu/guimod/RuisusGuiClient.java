@@ -5,6 +5,9 @@ import com.ruisu.guimod.hud.HotbarKeys;
 import com.ruisu.guimod.hud.HudLayout;
 import com.ruisu.guimod.hud.HudWidgets;
 import com.ruisu.guimod.widget.ArmorWidget;
+import com.ruisu.guimod.widget.CpsWidget;
+import com.ruisu.guimod.widget.FpsWidget;
+import com.ruisu.guimod.widget.KeystrokesWidget;
 import com.ruisu.guimod.widget.PotionEffectsWidget;
 import com.ruisu.guimod.widget.ToggleSprintWidget;
 import net.fabricmc.api.ClientModInitializer;
@@ -28,6 +31,9 @@ public class RuisusGuiClient implements ClientModInitializer {
 		HudWidgets.register(new ToggleSprintWidget());
 		HudWidgets.register(potionEffects);
 		HudWidgets.register(new ArmorWidget());
+		HudWidgets.register(new FpsWidget());
+		HudWidgets.register(new CpsWidget());
+		HudWidgets.register(new KeystrokesWidget());
 
 		HudLayout.load();
 

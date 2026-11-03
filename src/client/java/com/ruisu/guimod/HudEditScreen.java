@@ -3,6 +3,7 @@ package com.ruisu.guimod;
 import com.ruisu.guimod.hud.HudLayout;
 import com.ruisu.guimod.hud.HudWidget;
 import com.ruisu.guimod.hud.HudWidgets;
+import com.ruisu.guimod.hud.TextColors;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,21 +31,6 @@ public class HudEditScreen extends Screen {
 	private static final int SNAP_DISTANCE = 4;
 	private static final float SCALE_STEP = 0.1f;
 	private static final int OPACITY_STEP = 25;
-
-	private record NamedColor(String key, int rgb) {
-	}
-
-	private static final List<NamedColor> TEXT_COLORS = List.of(
-			new NamedColor("white", 0xFFFFFF),
-			new NamedColor("gray", 0xAAAAAA),
-			new NamedColor("yellow", 0xFFFF55),
-			new NamedColor("gold", 0xFFAA00),
-			new NamedColor("green", 0x55FF55),
-			new NamedColor("aqua", 0x55FFFF),
-			new NamedColor("blue", 0x5555FF),
-			new NamedColor("pink", 0xFF55FF),
-			new NamedColor("red", 0xFF5555)
-	);
 
 	private static boolean open;
 
@@ -101,7 +87,7 @@ public class HudEditScreen extends Screen {
 		)).bounds(right, top + 24, 100, 20).build());
 
 		colorButton = addRenderableWidget(Button.builder(CommonComponents.EMPTY, button -> ifSelected(widget ->
-				HudLayout.setTextColor(widget, TEXT_COLORS.get((colorIndex(widget) + 1) % TEXT_COLORS.size()).rgb())
+				HudLayout.setTextColor(widget, TextColors.next(HudLayout.textColor(widget)))
 		)).bounds(left, top + 48, 100, 20).build());
 
 		backgroundButton = addRenderableWidget(Button.builder(CommonComponents.EMPTY, button -> ifSelected(widget ->
@@ -185,12 +171,7 @@ public class HudEditScreen extends Screen {
 		shownButton.setMessage(Component.translatable("screen.ruisusgui.shown", onOff(HudLayout.isEnabled(selected))));
 		shadowButton.setMessage(Component.translatable("screen.ruisusgui.shadow", onOff(HudLayout.textShadow(selected))));
 
-		int colorIndex = colorIndex(selected);
-		Component colorName = colorIndex >= 0
-				? Component.translatable("screen.ruisusgui.color." + TEXT_COLORS.get(colorIndex).key())
-				: Component.translatable("screen.ruisusgui.color.custom");
-		colorButton.setMessage(Component.translatable("screen.ruisusgui.text_color",
-				colorName.copy().withColor(HudLayout.textColor(selected))));
+		colorButton.setMessage(Component.translatable("screen.ruisusgui.text_color", TextColors.name(HudLayout.textColor(selected))));
 
 		int opacity = HudLayout.backgroundOpacity(selected);
 		backgroundButton.setMessage(Component.translatable("screen.ruisusgui.background", opacity == 0
@@ -339,17 +320,6 @@ public class HudEditScreen extends Screen {
 
 	private int y(HudWidget widget) {
 		return HudLayout.pixelY(widget, height, font, true);
-	}
-
-	/** Index of the widget's text colour in {@link #TEXT_COLORS}, or -1 if it's not one of them. */
-	private static int colorIndex(HudWidget widget) {
-		int rgb = HudLayout.textColor(widget);
-		for (int i = 0; i < TEXT_COLORS.size(); i++) {
-			if (TEXT_COLORS.get(i).rgb() == rgb) {
-				return i;
-			}
-		}
-		return -1;
 	}
 
 	private static Component onOff(boolean on) {

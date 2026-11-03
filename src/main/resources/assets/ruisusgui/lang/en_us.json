@@ -14,6 +14,24 @@
 	"screen.ruisusgui.hotbar_keys.front": "Labels: In Front",
 	"screen.ruisusgui.hotbar_keys.behind": "Labels: Behind",
 
+	"screen.ruisusgui.settings": "Ruisu's Gui Mod",
+	"screen.ruisusgui.edit_layout": "Edit Layout...",
+	"screen.ruisusgui.edit_layout.tooltip": "Drag the boxes around the screen and resize them. You can also open this in game with Right Shift.",
+	"screen.ruisusgui.option.shown": "Shown",
+	"screen.ruisusgui.option.size": "Size",
+	"screen.ruisusgui.option.text_color": "Text Colour",
+	"screen.ruisusgui.option.shadow": "Text Shadow",
+	"screen.ruisusgui.option.background": "Background",
+	"screen.ruisusgui.reset_widget": "Reset",
+	"screen.ruisusgui.reset_widget.tooltip": "Put this box's position, size and style back to the defaults.",
+	"screen.ruisusgui.section.hotbar_keys": "Hotbar Key Labels",
+	"screen.ruisusgui.option.hotbar_keys": "Key Labels",
+	"screen.ruisusgui.option.hotbar_keys.tooltip": "Shows the key bound to each hotbar slot in the slot's corner.",
+	"screen.ruisusgui.option.hotbar_keys_layer": "Labels",
+	"screen.ruisusgui.option.hotbar_keys_layer.front": "In Front",
+	"screen.ruisusgui.option.hotbar_keys_layer.behind": "Behind",
+	"screen.ruisusgui.option.hotbar_keys_layer.tooltip": "In Front draws the labels over your items. Behind tucks them under the items.",
+
 	"screen.ruisusgui.color.white": "White",
 	"screen.ruisusgui.color.gray": "Gray",
 	"screen.ruisusgui.color.yellow": "Yellow",
@@ -33,5 +51,16 @@
 
 	"hud.ruisusgui.potion_effects": "Potion Effects",
 
-	"hud.ruisusgui.armor": "Armor"
+	"hud.ruisusgui.armor": "Armor",
+
+	"hud.ruisusgui.fps": "FPS",
+	"hud.ruisusgui.fps.text": "%s FPS",
+
+	"hud.ruisusgui.cps": "CPS",
+	"hud.ruisusgui.cps.text": "%s | %s CPS",
+
+	"hud.ruisusgui.keystrokes": "Keystrokes",
+	"hud.ruisusgui.keystrokes.lmb": "LMB",
+	"hud.ruisusgui.keystrokes.rmb": "RMB",
+	"hud.ruisusgui.keystrokes.cps": "%s CPS"
 }

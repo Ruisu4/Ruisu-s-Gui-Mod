@@ -3,7 +3,8 @@
 	"package": "com.ruisu.guimod.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"HudHotbarMixin"
+		"HudHotbarMixin",
+		"KeyMappingMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -61,6 +61,11 @@ public class ArmorWidget extends HudWidget {
 	}
 
 	@Override
+	public boolean usesTextStyle() {
+		return false;
+	}
+
+	@Override
 	public boolean hasContent() {
 		return worn().stream().anyMatch(stack -> !stack.isEmpty());
 	}
