@@ -3,6 +3,10 @@ plugins {
 	id 'maven-publish'
 }
 
+// Each jar is built for one Minecraft version, e.g. 1.0.0+26.2. Pass -Pminecraft_version=... (with matching
+// fabric_api_version and modmenu_version) to build for another; see the README.
+version = "${project.version}+${project.minecraft_version}"
+
 repositories {
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
@@ -40,10 +44,12 @@ dependencies {
 
 processResources {
 	def version = project.version
+	def minecraftVersion = project.minecraft_version
 	inputs.property "version", version
+	inputs.property "minecraft_version", minecraftVersion
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		expand "version": version, "minecraft_version": minecraftVersion
 	}
 }
 

@@ -1,6 +1,6 @@
 # Ruisu's Gui Mod
 
-Client-side Fabric mod for Minecraft 26.2 that adds movable, resizable HUD boxes.
+Client-side Fabric mod for Minecraft 26.2 and 26.3 that adds movable, resizable HUD boxes.
 
 ## Widgets
 
@@ -45,8 +45,22 @@ Add its name to `assets/ruisusgui/lang/en_us.json` as `hud.ruisusgui.<id>`.
 
 ## Building
 
+Each jar is built for one Minecraft version. The version is added to the file name (e.g.
+`ruisus-gui-mod-1.0.0+26.2.jar`) and to `fabric.mod.json`, so a jar only loads on the version it was built for.
+
+For 26.2 (the default in `gradle.properties`):
+
 ```
 ./gradlew build
 ```
 
-The mod jar ends up in `build/libs/`. It needs Fabric Loader 0.20.1+ and Fabric API.
+For 26.3:
+
+```
+./gradlew build -Pminecraft_version=26.3 -Pfabric_api_version=0.169.0+26.3 -Pmodmenu_version=21.0.3
+```
+
+The jars end up in `build/libs/`; upload the one without `-sources`. They need Fabric Loader 0.20.1+ and
+Fabric API. To test another version in game, run `runClient` with the same `-P` options.
+
+26.4 changed the rendering and screen code this mod uses, so it needs a separate port.

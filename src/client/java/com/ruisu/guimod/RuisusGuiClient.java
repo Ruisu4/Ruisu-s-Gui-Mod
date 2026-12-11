@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public class RuisusGuiClient implements ClientModInitializer {
 	public static final String MOD_ID = "ruisusgui";
@@ -39,8 +38,7 @@ public class RuisusGuiClient implements ClientModInitializer {
 
 		editHudKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"key.ruisusgui.edit_hud",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_RIGHT_SHIFT,
+				InputConstants.KEY_RSHIFT,
 				KeyMapping.Category.MISC
 		));
 
